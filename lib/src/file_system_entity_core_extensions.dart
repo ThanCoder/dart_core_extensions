@@ -1,9 +1,53 @@
+// ignore_for_file: public_member_api_docs
+
 import 'dart:io';
 
 import 'package:dart_core_extensions/dart_core_extensions.dart';
 
 /// file entity special class
 extension FileSystemEntityCoreExtensions on FileSystemEntity {
+  bool get exists => existsSync();
+
+  Future<bool> existsAsync() => this.exists();
+
+  bool get isHidden {
+    return onlyName.startsWith('.');
+  }
+
+  String get name => path.getName();
+  Directory get parent => File(path).parent;
+  Directory get parentDirectory => Directory(path).parent;
+  bool hasExtension(String ext) {
+    return extName.toLowerCase() == ext.toLowerCase();
+  }
+
+  bool get isEmpty {
+    return size == 0;
+  }
+
+  Future<void> deleteSafe() async {
+    if (await this.exists()) {
+      await delete(recursive: true);
+    }
+  }
+
+  Future<FileSystemEntity> renameTo(String name) {
+    return rename('$parent${Platform.pathSeparator}$name');
+  }
+
+  FileSystemEntityType get entityType => statSync().type;
+
+  String get modeString {
+    final value = mode & 0xFFF;
+
+    return value.toRadixString(8).padLeft(4, '0');
+  }
+
+  String get absolutePath => absolute.path;
+  String relativeTo(String base) {
+    return path.substring(base.length);
+  }
+
   ///### without ext
   String get onlyName => path.getName(withExt: false);
 

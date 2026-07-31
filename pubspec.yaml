@@ -1,6 +1,6 @@
 name: dart_core_extensions
 description: General purpose Dart extensions for file, io, size, label, string, and number utilities.
-version: 0.4.0
+version: 0.6.1
 repository: https://github.com/ThanCoder/dart_core_extensions.git
 
 environment:

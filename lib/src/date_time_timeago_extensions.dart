@@ -1,67 +1,76 @@
-///format time
+// ignore_for_file: public_member_api_docs
+
+/// format time
 extension DateTimeTimeagoExtension on DateTime {
-  /// ### Format Date && Time Lable
+  /// ### Format Date && Time Label
   String formatDateTimeAgo() => formatTimeAgo();
 
   ///
-  /// ### auto date && time label
+  /// ### Auto date && time label
+  ///
+  /// Example:
+  /// now
+  /// 10s
+  /// 5m
+  /// 2h
+  /// 3 days ago
+  /// 2 months ago
   ///
   String formatTimeAgo() {
     final now = DateTime.now();
     final difference = now.difference(this);
+
+    // future
+    if (difference.isNegative) {
+      return toRelativeTime();
+    }
+
     if (difference.inSeconds < 15) {
       return 'now';
     }
 
-    // ၁ မိနစ် အတွင်းဆိုရင် 'now' လို့ပြမယ်
     if (difference.inMinutes < 1) {
       return '${difference.inSeconds}s';
     }
 
-    // ၁ နာရီ အတွင်းဆိုရင် မိနစ်အပိုင်းအစ ပြမယ် (ဥပမာ- 15m)
     if (difference.inHours < 1) {
       return '${difference.inMinutes}m';
     }
 
-    // ၂၄ နာရီ (၁ ရက်) အတွင်းဆိုရင် နာရီအပိုင်းအစ ပြမယ် (ဥပမာ- 5h)
     if (difference.inDays < 1) {
       return '${difference.inHours}h';
     }
 
-    // ၇ ရက် အတွင်းဆိုရင် ရက်အပိုင်းအစ ပြမယ် (ဥပမာ- 1 day ago သို့ 3 days ago)
     if (difference.inDays < 7) {
-      return difference.inDays == 1
-          ? '1 day ago'
-          : '${difference.inDays} days ago';
+      final days = difference.inDays;
+      return days == 1 ? '1 day ago' : '$days days ago';
     }
 
-    // ရက်ပေါင်း ၃၀ အတွင်းဆိုရင် ရက်သတ္တပတ် (Weeks) နဲ့ပြမယ် (ဥပမာ- 1 week သို့ 2 weeks)
     if (difference.inDays < 30) {
-      int weeks = (difference.inDays / 7).floor();
+      final weeks = difference.inDays ~/ 7;
       return weeks == 1 ? '1 week' : '$weeks weeks';
     }
 
-    // ---- ဒီနေရာကနေစပြီး ပြင်ပါမယ် ----
+    final months = _monthDifference(now);
 
-    // နှစ် ကွာခြားချက်နဲ့ လ ကွာခြားချက်ကို တိုက်ရိုက်တွက်ချက်တာ ဖြစ်ပါတယ်
-    int months = (now.year - year) * 12 + now.month - month;
-
-    // ရက်စွဲ မပြည့်သေးရင် လအရေအတွက်ကို ၁ လ လျှော့ဖို့ (ဥပမာ- ဒီနေ့ ၁၇ ရက်၊ ပေးထားတဲ့နေ့က ၂၀ ရက်ဆိုရင် လမပြည့်သေးဘူး)
-    if (now.day < day) {
-      months--;
-    }
-
-    // ၁ နှစ် (၁၂ လ) အောက်ဆိုရင် လနဲ့ပြမယ်
     if (months < 12) {
       return months == 1 ? '1 month ago' : '$months months ago';
     }
 
-    // ၁ နှစ်နှင့် အထက်ဆိုရင် နှစ်နဲ့ပြမယ်
-    int years = (months / 12).floor();
+    final years = months ~/ 12;
+
     return years == 1 ? '1 year ago' : '$years years ago';
   }
 
-  /// time ago
+  /// Short time ago
+  ///
+  /// Example:
+  /// just now
+  /// 10s ago
+  /// 5m ago
+  /// 2h ago
+  /// 3d ago
+  ///
   String toTimeAgo({
     String justNow = 'just now',
     String secondsAgo = 's ago',
@@ -70,51 +79,80 @@ extension DateTimeTimeagoExtension on DateTime {
     String daysAgo = 'd ago',
     String yesterday = 'yesterday',
   }) {
-    final now = DateTime.now();
-    final diff = now.difference(this);
+    final diff = DateTime.now().difference(this);
+
+    if (diff.isNegative) {
+      return toRelativeTime();
+    }
 
     if (diff.inSeconds < 10) {
       return justNow;
     }
+
     if (diff.inMinutes < 1) {
       return '${diff.inSeconds}$secondsAgo';
     }
+
     if (diff.inHours < 1) {
       return '${diff.inMinutes}$minutesAgo';
     }
+
     if (diff.inDays < 1) {
       return '${diff.inHours}$hoursAgo';
     }
+
     if (diff.inDays == 1) {
       return yesterday;
     }
+
     return '${diff.inDays}$daysAgo';
   }
 
-  /// time ago
+  /// Full time ago
+  ///
+  /// Example:
+  /// just now
+  /// 10 seconds ago
+  /// 5 minutes ago
+  ///
   String toTimeAgoFull() {
     final diff = DateTime.now().difference(this);
 
-    if (diff.inSeconds < 5) return 'just now';
+    if (diff.isNegative) {
+      return toRelativeTime();
+    }
+
+    if (diff.inSeconds < 5) {
+      return 'just now';
+    }
+
     if (diff.inMinutes < 1) {
       return '${diff.inSeconds} seconds ago';
     }
+
     if (diff.inHours < 1) {
       return '${diff.inMinutes} minutes ago';
     }
+
     if (diff.inDays < 1) {
       return '${diff.inHours} hours ago';
     }
+
     if (diff.inDays == 1) {
       return 'yesterday';
     }
+
     return '${diff.inDays} days ago';
   }
 
-  ///relative time
+  /// Relative time
+  ///
+  /// Example:
+  /// 5m ago
+  /// in 5m
+  ///
   String toRelativeTime() {
-    final now = DateTime.now();
-    final diff = difference(now);
+    final diff = difference(DateTime.now());
 
     final isPast = diff.isNegative;
     final duration = diff.abs();
@@ -132,5 +170,16 @@ extension DateTimeTimeagoExtension on DateTime {
     }
 
     return isPast ? '$label ago' : 'in $label';
+  }
+
+  /// Calculate month difference
+  int _monthDifference(DateTime now) {
+    var months = (now.year - year) * 12 + now.month - month;
+
+    if (now.day < day) {
+      months--;
+    }
+
+    return months < 0 ? 0 : months;
   }
 }

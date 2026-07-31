@@ -1,3 +1,34 @@
+# 0.6.1
+
+### New Class
+
++ Added `PathBuf`
++ Added `PathBufExtensions`
+---
++ Fixed `String.onlyName` 
++ Changed `extension MapCoreExtensions on Map` to `extension MapCoreExtensions on Map<String, dynamic> `
+---
++ Changed `DateTimeFormatTimeExtensions`
++ Changed `DateTimeTimeagoExtension`
++ Changed `PathCoreExtensions`
+---
++ Added `StringCoreExtensions` -> `capitalize`
+`capitalizeWords`
+`isBlank`
+`isNotBlank`
+`truncate`
+`containsIgnoreCase`
+`snakeCase`
+`camelCase`
+`fileExtension`
+`fileNameWithoutExtension`
+
++ Added `DurationAutoTimeLableExtension` -> `formatTimeLable`,`formatClockLabel`
++ Added `FileSystemEntityCoreExtensions` -> `...etc.`
++ Added `FileCoreExtensions` -> `..etc.`
+---
++ Removed `PathCoreExtensions`
+
 # 0.5.0
 
 - Updated `Just Update`

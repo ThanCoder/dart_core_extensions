@@ -3,7 +3,7 @@ import 'package:dart_core_extensions/src/types/age_detail.dart';
 /// DateTime special class
 extension DateTimeFormatTimeExtensions on DateTime {
   /// format 24
-  String get time24 => formatTime();
+  String get time24 => formatTime(use24Hour: true);
 
   /// format 12
   String get time12 => formatTime(use24Hour: false);
@@ -12,26 +12,31 @@ extension DateTimeFormatTimeExtensions on DateTime {
   String get timeWithSeconds => formatTime(showSeconds: true);
 
   /// format time
+  ///
+  /// Example:
+  /// 24h => 18:30
+  /// 12h => 06:30 PM
+  /// seconds => 18:30:20
   String formatTime({
     bool use24Hour = false,
     bool showSeconds = false,
     bool padZero = true,
   }) {
     final h = use24Hour ? hour : (hour % 12 == 0 ? 12 : hour % 12);
-    final m = minute;
-    final s = second;
 
-    String two(int v) => padZero ? v.toString().padLeft(2, '0') : '$v';
+    String two(int value) {
+      return padZero ? value.toString().padLeft(2, '0') : '$value';
+    }
 
     final buffer = StringBuffer()
       ..write(two(h))
       ..write(':')
-      ..write(two(m));
+      ..write(two(minute));
 
     if (showSeconds) {
       buffer
         ..write(':')
-        ..write(two(s));
+        ..write(two(second));
     }
 
     if (!use24Hour) {
@@ -41,59 +46,53 @@ extension DateTimeFormatTimeExtensions on DateTime {
     return buffer.toString();
   }
 
-  /// ၄။ မွေးနေ့ကနေ လက်ရှိအသက် (Age) ကို အော်တို တွက်ချက်ပေးမည့် method
-  /// Output ဥပမာ - 29
+  /// Calculate current age
+  ///
+  /// Example:
+  /// birth: 1997-01-01
+  /// return: 29
   int calculateAge() {
-    final DateTime today = DateTime.now();
-    int age = today.year - year;
+    final today = DateTime.now();
 
-    // မွေးနေ့လနဲ့ရက် မရောက်သေးရင် အသက်တစ်နှစ် နုတ်ပေးရန်
+    var age = today.year - year;
+
     if (today.month < month || (today.month == month && today.day < day)) {
       age--;
     }
 
-    return age;
+    return age < 0 ? 0 : age;
   }
 
-  /// မွေးနေ့ကနေ လက်ရှိအချိန်အထိ အသေးစိတ် ကွာခြားချက်ကို
-  /// Map အနေနဲ့ (years, months, weeks, days) အကုန်တွက်ပေးမည့် method
+  /// Calculate detailed age
+  ///
+  /// Return:
+  /// years, months, weeks, days
   AgeDetail calculateDetailedAge() {
-    final DateTime today = DateTime.now();
+    final today = DateTime.now();
 
-    // မွေးနေ့က အနာဂတ် ဖြစ်နေရင် အကုန် 0 ပြန်ပေးမယ်
     if (isAfter(today)) {
-      // return {'years': 0, 'months': 0, 'weeks': 0, 'days': 0};
       return AgeDetail.empty();
     }
 
-    int years = today.year - year;
-    int months = today.month - month;
-    int days = today.day - day;
+    var years = today.year - year;
+    var months = today.month - month;
+    var days = today.day - day;
 
-    // ၁။ ရက်အပိုင်းအစ နှုတ်လို့ မလောက်ရင် (ဥပမာ - ဒီနေ့က ၁၀ ရက်၊ မွေးနေ့က ၁၅ ရက်)
     if (days < 0) {
-      // ပြီးခဲ့တဲ့လရဲ့ ရက်ပေါင်းကို သွားယူပြီး လက်ရှိရက်ထဲ ပေါင်းပေးရမယ်
-      final DateTime previousMonth = DateTime(today.year, today.month, 0);
+      final previousMonth = DateTime(today.year, today.month, 0);
+
       days += previousMonth.day;
-      months--; // လထဲက တစ်လ နှုတ်တယ်
+      months--;
     }
 
-    // ၂။ လအပိုင်းအစ နှုတ်လို့ မလောက်ရင်
     if (months < 0) {
       months += 12;
-      years--; // နှစ်ထဲက တစ်နှစ် နှုတ်တယ်
+      years--;
     }
 
-    // ၃။ ရက်ပေါင်းထဲကနေ ရက်သတ္တပတ် (Weeks) ဘယ်လောက်ရှိလဲ တွက်မယ်
-    int weeks = days ~/ 7; // ၇ နဲ့ စားလို့ရတဲ့ အပြည့်ကိန်းကို ယူတယ်
-    int remainingDays = days % 7; // ၇ နဲ့ စားလို့ ကြွင်းတဲ့ရက်ကို ယူတယ်
+    final weeks = days ~/ 7;
+    final remainingDays = days % 7;
 
-    // return {
-    //   'years': years,
-    //   'months': months,
-    //   'weeks': weeks,
-    //   'days': remainingDays,
-    // };
     return AgeDetail(
       years: years,
       months: months,
@@ -102,20 +101,35 @@ extension DateTimeFormatTimeExtensions on DateTime {
     );
   }
 
-  /// အပေါ်က တွက်ချက်မှုကို လူဖတ်လို့လွယ်အောင် စာသား (Label) အဖြစ် ပြောင်းပေးမည့် method
-  /// Output ဥပမာ - "29 years, 2 months, 1 week, 3 days"
+  /// Human readable age label
+  ///
+  /// Example:
+  /// 29 years, 2 months, 1 week, 3 days
   String toDetailedAgeLabel() {
     final age = calculateDetailedAge();
 
-    final List<String> parts = [];
+    String format(int value, String unit) {
+      return value == 1 ? '$value $unit' : '$value ${unit}s';
+    }
 
-    if (age.years > 0) parts.add('${age.years} years');
-    if (age.months > 0) parts.add('${age.months} months');
-    if (age.weeks > 0) parts.add('${age.weeks} weeks');
-    if (age.days > 0) parts.add('${age.days} days');
+    final parts = <String>[];
 
-    if (parts.isEmpty) return '0 days';
+    if (age.years > 0) {
+      parts.add(format(age.years, 'year'));
+    }
 
-    return parts.join(', ');
+    if (age.months > 0) {
+      parts.add(format(age.months, 'month'));
+    }
+
+    if (age.weeks > 0) {
+      parts.add(format(age.weeks, 'week'));
+    }
+
+    if (age.days > 0) {
+      parts.add(format(age.days, 'day'));
+    }
+
+    return parts.isEmpty ? '0 days' : parts.join(', ');
   }
 }

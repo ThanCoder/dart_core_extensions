@@ -1,5 +1,16 @@
 # Dart Core Extensions
 
+
+### PathBuf
+```dart
+final p = PathBuf(
+  '/home/thancoder/projects/dart_plugins/dart_core_extensions/name.png',
+);
+
+print(p.basename);
+```
+
+
 ## Map
 
 ```dart
@@ -7,22 +18,35 @@ final map = {
     'name': 'than',
     'sub': {'name': 'subname'},
     'list': ['one', 'two', 'three'],
-    'int_list': [1,2,3,4],
-    'd_list':[1.1,2.2,5.2,5.5]
-    };
+    'map_list': [
+      {'name': 'one'},
+      {'name': 'two'},
+    ],
+    'sub_map': {
+      'map_list_2': [
+        {'name': 'sub one'},
+        {'name': 'sub two'},
+      ],
+    },
+    'int_list': [1, 2, 3, 4],
+    'd_list': [1.1, 2.2, 5.2, 5.5],
+};
 
 print(map.get<String>(['key'], def: 'default')); //type T
-
 print(map.getString(['name'], def: 'default value'));
-
 print(map.getBool(['keys'])); //false
 print(map.getBool(['keys'], def: true)); //true
-
-print(map.getList<String>(['keys'], def: ['one', 'two'])); // type T
+print(map.getList<String>(['keys'], ['one', 'two'])); // type T
 
 print(map.getStringList(['list'])); //[one, two, three]
 print(map.getIntList(['int_list'])); //[1, 2, 3, 4]
 print(map.getDoubleList(['d_list'])); //[1.1, 2.2, 5.2, 5.5]
+
+print(map.getMapList(['map_list']));
+//[{name: one}, {name: two}]
+
+print(map.getMapList(['sub_map', 'map_list_2']));
+//[{name: sub one}, {name: sub two}]
 ```
 
 ## String

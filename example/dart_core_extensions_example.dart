@@ -3,11 +3,9 @@ import 'package:dart_core_extensions/dart_core_extensions.dart';
 import 'package:dart_core_extensions/src/duration_eta_extensions.dart';
 
 void main() async {
-  final name = "thancoder";
+  final p = PathBuf(
+    '/home/thancoder/projects/dart_plugins/dart_core_extensions/name.png',
+  );
 
-  final nowD = DateTime.now();
-  final ld = nowD.copyWith(month: nowD.month - 7);
-
-  print(ld.formatTimeAgo());
-  print(ld.formatTime());
+  print(p.basename);
 }

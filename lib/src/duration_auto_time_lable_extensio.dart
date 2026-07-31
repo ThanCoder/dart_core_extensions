@@ -1,19 +1,50 @@
+/// format Time
 extension DurationAutoTimeLableExtension on Duration {
-  String autoTimeLabel({
+  /// ### Format Time Lable
+  ///
+  ///`10h 10m 10s`
+  String formatTimeLable({
     String hourLabel = 'h',
     String minuteLabel = 'm',
     String secondLabel = 's',
     String millisecondLabel = 'ms',
   }) {
-    if (inHours >= 1) {
-      return '$inHours $hourLabel';
+    final parts = <String>[];
+
+    if (inHours > 0) {
+      parts.add('$inHours$hourLabel');
     }
-    if (inMinutes >= 1) {
-      return '$inMinutes $minuteLabel';
+
+    final minutes = inMinutes.remainder(60);
+    if (minutes > 0) {
+      parts.add('$minutes$minuteLabel');
     }
-    if (inSeconds >= 1) {
-      return '$inSeconds $secondLabel';
+
+    final seconds = inSeconds.remainder(60);
+    if (seconds > 0) {
+      parts.add('$seconds$secondLabel');
     }
-    return '$inMilliseconds $millisecondLabel';
+
+    // only show ms when under 1 second
+    if (parts.isEmpty && inMilliseconds > 0) {
+      parts.add('$inMilliseconds$millisecondLabel');
+    }
+
+    return parts.join(' ');
+  }
+
+  /// ### Format Clock Label
+  ///
+  /// `10:10:10`
+  String formatClockLabel() {
+    final h = inHours;
+    final m = inMinutes.remainder(60).toString().padLeft(2, '0');
+    final s = inSeconds.remainder(60).toString().padLeft(2, '0');
+
+    if (h > 0) {
+      return '$h:$m:$s';
+    }
+
+    return '$m:$s';
   }
 }
