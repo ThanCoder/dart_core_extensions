@@ -1,4 +1,4 @@
-# 0.6.1
+# 0.5.0
 
 ### New Class
 
@@ -28,10 +28,6 @@
 + Added `FileCoreExtensions` -> `..etc.`
 ---
 + Removed `PathCoreExtensions`
-
-# 0.5.0
-
-- Updated `Just Update`
 
 ## 0.4.0
 
