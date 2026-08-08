@@ -5,8 +5,13 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dart_core_extensions/dart_core_extensions.dart';
+import 'package:dart_core_extensions/src/int_size_label_extension.dart';
+import 'package:dart_core_extensions/src/string_core_extensions.dart';
 
 extension FileCoreExtensions on File {
+  /// join path
+  String join(String name) => path.join(name);
+
   /// file name
   String getName({bool withExt = true}) {
     return path.getName(withExt: withExt);

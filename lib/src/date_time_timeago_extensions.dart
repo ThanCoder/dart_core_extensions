@@ -9,6 +9,7 @@ extension DateTimeTimeagoExtension on DateTime {
   /// ### Auto date && time label
   ///
   /// Example:
+  /// 
   /// now
   /// 10s
   /// 5m

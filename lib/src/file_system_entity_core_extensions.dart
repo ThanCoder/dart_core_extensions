@@ -2,10 +2,15 @@
 
 import 'dart:io';
 
-import 'package:dart_core_extensions/dart_core_extensions.dart';
+import 'package:dart_core_extensions/src/int_size_label_extension.dart';
+import 'package:dart_core_extensions/src/path/path_buf_extensions.dart';
+import 'package:dart_core_extensions/src/string_core_extensions.dart';
 
 /// file entity special class
 extension FileSystemEntityCoreExtensions on FileSystemEntity {
+  /// join path
+  String join(String name) => path.join(name);
+
   bool get exists => existsSync();
 
   Future<bool> existsAsync() => this.exists();

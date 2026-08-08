@@ -1,4 +1,10 @@
-# 0.5.0
+<!-- # 0.6.0
+
++ Added `String` -> `join`
++ Added `PathBuf` -> `` -->
+
+
+## 0.5.0
 
 ### New Class
 

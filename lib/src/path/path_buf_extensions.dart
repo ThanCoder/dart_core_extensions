@@ -4,6 +4,21 @@ import 'dart:io';
 
 import 'package:dart_core_extensions/src/path/path_buf.dart';
 
+extension PathBufExtensionsStr on String {
+  /// join(path)
+  String join(String name) => '$this${Platform.pathSeparator}$name';
+
+  PathBuf get pathBuf => PathBuf(this);
+}
+
+extension PathBufExtensionsFile on File {
+  PathBuf get pathBuf => PathBuf(path);
+}
+
+extension PathBufExtensionsFileSystemEntity on FileSystemEntity {
+  PathBuf get pathBuf => PathBuf(path);
+}
+
 extension PathBufExtensions on PathBuf {
   /// file system type
   FileSystemEntityType get entityType {
