@@ -33,6 +33,7 @@ extension StringCoreExtensions on String {
     return name;
   }
 
+  /// `photo.png` -> `png`
   String get extName {
     final list = split('.');
     if (list.isEmpty) return this;
