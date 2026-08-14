@@ -21,7 +21,7 @@ extension FileCoreExtensions on File {
   String get extName => path.extName;
 
   /// file name without extension
-  String get nameWithoutExt {
+  String get nameWithoutExtension {
     return getName(withExt: false);
   }
 

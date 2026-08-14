@@ -2,6 +2,7 @@
 
 import 'dart:io';
 
+import 'package:dart_core_extensions/dart_core_extensions.dart';
 import 'package:dart_core_extensions/src/path/path_buf.dart';
 
 extension PathBufExtensionsStr on String {
@@ -53,6 +54,9 @@ extension PathBufExtensions on PathBuf {
 
     return name.substring(index + 1);
   }
+
+  /// Only Name
+  String get nameWithoutExtension => path.getName(withExt: false);
 
   /// filename without extension
   String get basename {

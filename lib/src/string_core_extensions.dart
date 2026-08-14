@@ -1,5 +1,11 @@
 // ignore_for_file: public_member_api_docs
 extension StringCoreExtensions on String {
+  /// empty of default
+  String emptyOr(String def) {
+    if (isEmpty) return def;
+    return this;
+  }
+
   String get normalizeSlash {
     return replaceAll('\\', '/').replaceAll(RegExp(r'/+'), '/');
   }
@@ -16,6 +22,9 @@ extension StringCoreExtensions on String {
 
   /// Only Name and without .ext
   String get onlyName => getName(withExt: false);
+
+  /// Only Name
+  String get nameWithoutExtension => getName(withExt: false);
 
   String getName({bool withExt = true}) {
     final name = cleanedPath.split('/').last;
