@@ -3,7 +3,6 @@
 import 'dart:io';
 
 import 'package:dart_core_extensions/dart_core_extensions.dart';
-import 'package:dart_core_extensions/src/path/path_buf.dart';
 
 extension PathBufExtensionsStr on String {
   /// join(path)

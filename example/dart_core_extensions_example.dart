@@ -8,5 +8,5 @@ void main() async {
   );
 
   print(p.basename);
-  print(p.fileName.pathBuf.directory);
+  print(p.fileName.pathBuf.file);
 }
