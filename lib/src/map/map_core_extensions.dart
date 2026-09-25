@@ -1,5 +1,28 @@
 /// map extensions
 extension MapCoreExtensions on Map<String, dynamic> {
+  /// ### Get String
+  String getString(List<String> keys, {String def = ''}) =>
+      get<String>(keys, def: def);
+
+  /// ### Get Int
+  int getInt(List<String> keys, {int def = 0}) => get<int>(keys, def: def);
+
+  /// ### Get Double
+  double getDouble(List<String> keys, {double def = 0}) =>
+      get<double>(keys, def: def);
+
+  /// ### Get Bool
+  bool getBool(List<String> keys, {bool def = false}) =>
+      get<bool>(keys, def: def);
+
+  /// get map
+  Map<String, dynamic> getMap(
+    String key, [
+    Map<String, dynamic> def = const {},
+  ]) {
+    return get<Map<String, dynamic>>([key], def: def);
+  }
+
   /// ### Get Type
   T get<T>(List<String> keys, {required T def}) {
     dynamic current = this;
@@ -37,21 +60,6 @@ extension MapCoreExtensions on Map<String, dynamic> {
 
     return def ?? [];
   }
-
-  /// ### Get String
-  String getString(List<String> keys, {String def = ''}) =>
-      get<String>(keys, def: def);
-
-  /// ### Get Int
-  int getInt(List<String> keys, {int def = 0}) => get<int>(keys, def: def);
-
-  /// ### Get Double
-  double getDouble(List<String> keys, {double def = 0}) =>
-      get<double>(keys, def: def);
-
-  /// ### Get Bool
-  bool getBool(List<String> keys, {bool def = false}) =>
-      get<bool>(keys, def: def);
 
   /// ### Get Map List
   List<Map<String, dynamic>> getMapList(

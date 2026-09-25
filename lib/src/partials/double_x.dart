@@ -1,5 +1,11 @@
 // ignore: public_member_api_docs
-extension DoubleSizeLabelExtension on double {
+extension DoubleX on double {
+  /// int or
+  double zeroOr(double def) {
+    if (this == 0) return def;
+    return this;
+  }
+
   /// `[size]` `['byte', 'KB', 'MB', 'GB', 'TB']`
   String fileSizeLabel({int asFixed = 2}) {
     String res = '';

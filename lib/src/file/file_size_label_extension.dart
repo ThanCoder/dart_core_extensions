@@ -2,7 +2,8 @@
 
 import 'dart:io';
 
-import 'package:dart_core_extensions/src/double_size_label_extension.dart';
+import 'package:dart_core_extensions/dart_core_extensions.dart';
+
 
 extension FileSizeLabelExtension on File {
   /// `[size]` `['byte', 'KB', 'MB', 'GB', 'TB']`

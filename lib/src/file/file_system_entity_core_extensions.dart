@@ -2,9 +2,7 @@
 
 import 'dart:io';
 
-import 'package:dart_core_extensions/src/int_size_label_extension.dart';
-import 'package:dart_core_extensions/src/path/path_buf_extensions.dart';
-import 'package:dart_core_extensions/src/string_core_extensions.dart';
+import 'package:dart_core_extensions/dart_core_extensions.dart';
 
 /// file entity special class
 extension FileSystemEntityCoreExtensions on FileSystemEntity {
