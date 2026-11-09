@@ -1,5 +1,3 @@
-// ignore_for_file: public_member_api_docs
-
 /// format time
 extension DateTimeTimeagoExtension on DateTime {
   /// ### Format Date && Time Label
@@ -9,7 +7,7 @@ extension DateTimeTimeagoExtension on DateTime {
   /// ### Auto date && time label
   ///
   /// Example:
-  /// 
+  ///
   /// now
   /// 10s
   /// 5m

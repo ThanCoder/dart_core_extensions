@@ -15,14 +15,15 @@ extension DateTimeFormatTimeExtensions on DateTime {
   ///
   /// Example:
   /// 24h => 18:30
-  /// 
+  ///
   /// 12h => 06:30 PM
-  /// 
+  ///
   /// seconds => 18:30:20
   String formatTime({
     bool use24Hour = false,
     bool showSeconds = false,
     bool padZero = true,
+    String timePadding = ':',
   }) {
     final h = use24Hour ? hour : (hour % 12 == 0 ? 12 : hour % 12);
 
@@ -32,12 +33,12 @@ extension DateTimeFormatTimeExtensions on DateTime {
 
     final buffer = StringBuffer()
       ..write(two(h))
-      ..write(':')
+      ..write(timePadding)
       ..write(two(minute));
 
     if (showSeconds) {
       buffer
-        ..write(':')
+        ..write(timePadding)
         ..write(two(second));
     }
 
@@ -51,7 +52,7 @@ extension DateTimeFormatTimeExtensions on DateTime {
   /// Calculate current age
   ///
   /// Example:
-  /// 
+  ///
   /// birth: 1997-01-01
   /// return: 29
   int calculateAge() {

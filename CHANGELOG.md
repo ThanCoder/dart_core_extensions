@@ -1,3 +1,7 @@
+# 0.8.0
+
+* Added `DateTimeX`
+
 # 0.7.0
 
 + Added `DoubleX`,`IntX`
