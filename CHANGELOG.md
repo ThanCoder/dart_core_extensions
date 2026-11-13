@@ -1,46 +1,57 @@
+# 0.9.0
+
+- Added `naturalCompare`
+
 # 0.8.0
 
-* Added `DateTimeX`
+- Added `DateTimeX`
 
 # 0.7.0
 
-+ Added `DoubleX`,`IntX`
+- Added `DoubleX`,`IntX`
 
 ## 0.6.0
 
-+ Added `String` -> `join`
-
+- Added `String` -> `join`
 
 ## 0.5.0
 
 ### New Class
 
-+ Added `PathBuf`
-+ Added `PathBufExtensions`
----
-+ Fixed `String.onlyName` 
-+ Changed `extension MapCoreExtensions on Map` to `extension MapCoreExtensions on Map<String, dynamic> `
----
-+ Changed `DateTimeFormatTimeExtensions`
-+ Changed `DateTimeTimeagoExtension`
-+ Changed `PathCoreExtensions`
----
-+ Added `StringCoreExtensions` -> `capitalize`
-`capitalizeWords`
-`isBlank`
-`isNotBlank`
-`truncate`
-`containsIgnoreCase`
-`snakeCase`
-`camelCase`
-`fileExtension`
-`fileNameWithoutExtension`
+- Added `PathBuf`
+- Added `PathBufExtensions`
 
-+ Added `DurationAutoTimeLableExtension` -> `formatTimeLable`,`formatClockLabel`
-+ Added `FileSystemEntityCoreExtensions` -> `...etc.`
-+ Added `FileCoreExtensions` -> `..etc.`
 ---
-+ Removed `PathCoreExtensions`
+
+- Fixed `String.onlyName`
+- Changed `extension MapCoreExtensions on Map` to `extension MapCoreExtensions on Map<String, dynamic> `
+
+---
+
+- Changed `DateTimeFormatTimeExtensions`
+- Changed `DateTimeTimeagoExtension`
+- Changed `PathCoreExtensions`
+
+---
+
+- Added `StringCoreExtensions` -> `capitalize`
+  `capitalizeWords`
+  `isBlank`
+  `isNotBlank`
+  `truncate`
+  `containsIgnoreCase`
+  `snakeCase`
+  `camelCase`
+  `fileExtension`
+  `fileNameWithoutExtension`
+
+- Added `DurationAutoTimeLableExtension` -> `formatTimeLable`,`formatClockLabel`
+- Added `FileSystemEntityCoreExtensions` -> `...etc.`
+- Added `FileCoreExtensions` -> `..etc.`
+
+---
+
+- Removed `PathCoreExtensions`
 
 ## 0.4.0
 

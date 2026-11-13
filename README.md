@@ -1,7 +1,15 @@
 # Dart Core Extensions
 
+### Sorting
+
+```dart
+//naturalCompare(a,b)
+
+sort((a, b)=> a2z ? naturalCompare(a.name, b.name):naturalCompare(b.name, a.name));
+```
 
 ### PathBuf
+
 ```dart
 final p = PathBuf(
   '/home/thancoder/projects/dart_plugins/dart_core_extensions/name.png',
@@ -9,7 +17,6 @@ final p = PathBuf(
 
 print(p.basename);
 ```
-
 
 ## Map
 

@@ -21,6 +21,14 @@ extension DateTimeX on DateTime {
     return n.year == year && n.month == month && n.day == day;
   }
 
+  /// yesterday
+  bool get isYesterday {
+    final yesterday = DateTime.now().subtract(const Duration(days: 1));
+    return year == yesterday.year &&
+        month == yesterday.month &&
+        day == yesterday.day;
+  }
+
   /// format data
   /// now
   /// 10s
