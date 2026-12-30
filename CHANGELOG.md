@@ -1,3 +1,7 @@
+# 0.10.0
+
+- Added `MapOneX`
+
 # 0.9.0
 
 - Added `naturalCompare`
